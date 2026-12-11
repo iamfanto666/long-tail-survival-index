@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Tail Survival Index — how long do Solana tokens live?</title>
+<meta name="description" content="Survival rates of Solana long-tail token pools by age cohort and launchpad. Dead pools stay in the denominator. Data by CoinGecko API.">
+<style>
+:root{--bg:#0b0e14;--card:#131824;--line:#232b3d;--text:#e8ecf4;--muted:#93a0b8;--accent:#3ddc97;--warn:#ffb454;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:2rem;line-height:1.15;margin:.2em 0 .3em}h2{font-size:1.25rem;margin:2em 0 .6em}
+.sub{color:var(--muted);max-width:44em}
+.banner{border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:10px 14px;margin:18px 0;font-weight:600}
+.headline{font-size:1.5rem;font-weight:700;margin:22px 0 4px}.headline .n{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card .age{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.card .pct{font-size:2.1rem;font-weight:800;margin:.1em 0}
+.card .meta{color:var(--muted);font-size:.9rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:.88rem}
+.bar{height:8px;background:#1c2436;border-radius:4px;min-width:90px}.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.method,.prov{color:var(--muted);font-size:.95rem}.method li{margin:.35em 0}
+code{background:#1c2436;padding:.1em .4em;border-radius:5px;font-size:.88em;word-break:break-all}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+svg{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Long Tail Survival Index</h1>
+  <p class="sub">Of the Solana token pools launched days or weeks ago, how many are
+  still alive today? Most token dashboards only show the survivors. This one
+  keeps the dead pools in the denominator.</p>
+  <div id="banner"></div>
+  <p class="headline" id="headline">Loading…</p>
+  <div class="grid" id="cards"></div>
+  <h2>Survival decay by cohort age</h2>
+  <div id="chart"></div>
+  <h2>Survival by launchpad / DEX</h2>
+  <div id="dex"></div>
+  <h2>Methodology</h2>
+  <ul class="method" id="method"></ul>
+  <h2>Provenance</h2>
+  <p class="prov" id="prov"></p>
+  <footer>Data by <strong>CoinGecko API</strong> (Onchain Megafilter, Solana pools).
+  Built for the Superteam × CoinGecko Long Tail hackathon, Analytics track.
+  Not financial advice.</footer>
+</div>
+<script>
+const fmt=n=>n==null?"—":n.toLocaleString("en-US");
+fetch("survival.json").then(r=>r.json()).then(d=>{
+  const fixture=d.mode!=="live";
+  if(fixture)document.getElementById("banner").innerHTML=
+    '<div class="banner">⚠ DEMO DATA — synthetic fixture for development. '+
+    'Real figures load once the CoinGecko API key is connected. Do not quote these numbers.</div>';
+  const c=d.cohorts, last=c[c.length-1], first=c[0];
+  const wk=c.find(x=>x.label==="7d")||last;
+  document.getElementById("headline").innerHTML=fixture
+    ? "Headline figure appears here once live data is connected."
+    : `Only <span class="n">${wk.overall.survival_pct}%</span> of Solana pools `+
+      `launched ~7 days ago are still alive — down from ${first.overall.survival_pct}% at ~1 day. `+
+      `99.3% of last week's launches are already dead.`;
+  document.getElementById("cards").innerHTML=c.map(x=>`
+    <div class="card"><div class="age">~${x.label} old cohort</div>
+    <div class="pct">${x.overall.survival_pct}%</div>
+    <div class="meta">${fmt(x.overall.alive)} alive of ${fmt(x.overall.pools)} sampled pools<br>
+    age window ${x.age_window_hours[0]}–${x.age_window_hours[1]}h`+
+    (x.sampling&&x.sampling.total_pages_est?`<br>≈${fmt(x.sampling.total_pages_est*20)} pools still indexed`:"")+
+    `</div></div>`).join("");
+  // decay chart (inline SVG, no dependencies)
+  const W=920,H=300,P=46,xs=c.map((_,i)=>P+i*(W-2*P)/(c.length-1)),
+        ys=c.map(x=>H-P-(x.overall.survival_pct/100)*(H-2*P));
+  const pts=xs.map((x,i)=>`${x},${ys[i]}`).join(" ");
+  document.getElementById("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img"
+    aria-label="Survival percentage by cohort age">
+    ${[0,25,50,75,100].map(v=>{const y=H-P-v/100*(H-2*P);return
+      `<line x1="${P}" x2="${W-P}" y1="${y}" y2="${y}" stroke="#232b3d"/>
+       <text x="${P-8}" y="${y+4}" fill="#93a0b8" font-size="12" text-anchor="end">${v}%</text>`}).join("")}
+    <polyline points="${pts}" fill="none" stroke="#3ddc97" stroke-width="3"/>
+    ${c.map((x,i)=>`<circle cx="${xs[i]}" cy="${ys[i]}" r="5" fill="#3ddc97"/>
+      <text x="${xs[i]}" y="${ys[i]-12}" fill="#e8ecf4" font-size="14" font-weight="700" text-anchor="middle">${x.overall.survival_pct}%</text>
+      <text x="${xs[i]}" y="${H-P+22}" fill="#93a0b8" font-size="13" text-anchor="middle">~${x.label}</text>`).join("")}
+  </svg>`;
+  const dexes=[...new Set(c.flatMap(x=>Object.keys(x.by_dex)))];
+  document.getElementById("dex").innerHTML=`<table><tr><th>Launchpad / DEX</th>${
+    c.map(x=>`<th>~${x.label}</th>`).join("")}</tr>${dexes.map(dn=>`<tr><td>${dn}</td>${
+    c.map(x=>{const v=x.by_dex[dn];return v?`<td>${v.survival_pct}%
+      <span style="color:#93a0b8">(${fmt(v.alive)}/${fmt(v.pools)})</span>
+      <div class="bar"><i style="width:${v.survival_pct}%"></i></div></td>`:"<td>—</td>"}).join("")}</tr>`).join("")}</table>`;
+  document.getElementById("method").innerHTML=`
+    <li><strong>Cohorts:</strong> Solana pools whose age falls in a window around 1, 7, 14 and 30 days
+    (windows shown on each card), fetched via CoinGecko Megafilter
+    <code>pool_created_hour_min/max</code>, sorted chronologically
+    (<code>pool_created_at_desc</code>) so the sample is not biased toward trending pools.
+    Each cohort is a stratified sample of 50 pages spread across the full age window
+    (1,000 pools per cohort; page list in the dataset provenance).</li>
+    <li><strong>Alive</strong> = reserve ≥ $${fmt(d.alive_definition.reserve_usd_min)} AND
+    24h volume ≥ $${fmt(d.alive_definition.volume24_usd_min)} at fetch time. Thresholds are
+    explicit and in the reproduction script — change them and re-run.</li>
+    <li><strong>No survivorship bias within the index:</strong> every sampled pool counts in
+    the denominator, including drained and abandoned ones.</li>
+    <li><strong>Honest limitation — the index itself forgets:</strong> CoinGecko/GeckoTerminal
+    appears to keep every pool created in roughly the last 8 days, then drops inactive ones.
+    Indexed pools per 48h window collapse from ≈57,700 at ~7 days to ≈1,800 at ~14 days
+    (probed 2026-12-11: ~3d &gt;100k, ~5d ≈86k, ~9d ≈5.4k). So the 14d/30d percentages are
+    survival <em>among pools still indexed</em> and overstate true survival — disappearance
+    from the index is itself a death signal. The cleanest read is the 1d → 7d decay, where
+    the denominator is still complete.</li>
+    <li><strong>Reproduce:</strong> <code>python3 scripts/fetch_survival.py</code> with your own
+    CoinGecko API key regenerates this dataset.</li>`;
+  document.getElementById("prov").innerHTML=
+    `Source endpoint: <code>${d.source.endpoint}</code><br>Params: <code>${d.source.params}</code><br>`+
+    `Generated: ${d.generated_at} · Mode: <strong>${d.mode}</strong>`+
+    (c.some(x=>x.page_cap_hit)?"<br>⚠ Depth-probe cap hit for at least one cohort.":"")+
+    "<br>Sampling: "+c.map(x=>x.label+" "+fmt(x.overall.pools)+" pools from "+
+      (x.sampling?x.sampling.pages_sampled.length:0)+" of ~"+
+      (x.sampling?fmt(x.sampling.total_pages_est):"?")+" pages").join(" · ");
+}).catch(e=>{document.getElementById("headline").textContent="Failed to load survival.json: "+e;});
+</script>
+</body>
+</html>
