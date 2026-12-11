@@ -1,0 +1,757 @@
+{
+  "mode": "live",
+  "generated_at": "2026-12-11T08:00:12.517646+00:00",
+  "source": {
+    "endpoint": "https://pro-api.coingecko.com/api/v3/onchain/pools/megafilter",
+    "params": "networks=solana&pool_created_hour_min=<h>&pool_created_hour_max=<h>&include=dex,base_token&sort=pool_created_at_desc&page=<n> (stratified page sample, see cohorts[].sampling)",
+    "network": "solana"
+  },
+  "alive_definition": {
+    "reserve_usd_min": 1000.0,
+    "volume24_usd_min": 100.0
+  },
+  "cohorts": [
+    {
+      "label": "1d",
+      "age_window_hours": [
+        12,
+        36
+      ],
+      "pages_fetched": 50,
+      "page_cap_hit": false,
+      "sampling": {
+        "total_pages_est": 2521,
+        "probe_capped": false,
+        "pages_sampled": [
+          1,
+          51,
+          101,
+          152,
+          202,
+          253,
+          303,
+          353,
+          404,
+          454,
+          505,
+          555,
+          606,
+          656,
+          706,
+          757,
+          807,
+          858,
+          908,
+          958,
+          1009,
+          1059,
+          1110,
+          1160,
+          1211,
+          1261,
+          1311,
+          1362,
+          1412,
+          1463,
+          1513,
+          1564,
+          1614,
+          1664,
+          1715,
+          1765,
+          1816,
+          1866,
+          1916,
+          1967,
+          2017,
+          2068,
+          2118,
+          2169,
+          2219,
+          2269,
+          2320,
+          2370,
+          2421,
+          2471
+        ]
+      },
+      "overall": {
+        "pools": 1000,
+        "alive": 212,
+        "survival_pct": 21.2
+      },
+      "by_dex": {
+        "Pump.fun": {
+          "pools": 823,
+          "alive": 176,
+          "survival_pct": 21.4
+        },
+        "PumpSwap": {
+          "pools": 64,
+          "alive": 11,
+          "survival_pct": 17.2
+        },
+        "Meteora DAMM V2": {
+          "pools": 41,
+          "alive": 1,
+          "survival_pct": 2.4
+        },
+        "Meteora DBC": {
+          "pools": 32,
+          "alive": 4,
+          "survival_pct": 12.5
+        },
+        "Raydium Launchlab": {
+          "pools": 11,
+          "alive": 6,
+          "survival_pct": 54.5
+        },
+        "StonkFun": {
+          "pools": 10,
+          "alive": 7,
+          "survival_pct": 70.0
+        },
+        "Orca": {
+          "pools": 7,
+          "alive": 5,
+          "survival_pct": 71.4
+        },
+        "Raydium": {
+          "pools": 6,
+          "alive": 1,
+          "survival_pct": 16.7
+        },
+        "Meteora": {
+          "pools": 2,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Bags.fm": {
+          "pools": 2,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Meteora DLMM Pro": {
+          "pools": 1,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "FluxBeam": {
+          "pools": 1,
+          "alive": 1,
+          "survival_pct": 100.0
+        }
+      },
+      "sample_pools": [
+        {
+          "address": "4sWAFUrwzUscaJmz6EBkmac178dSigkAnFNErZsfWVs4",
+          "name": "USYC / SOL",
+          "dex": "FluxBeam",
+          "reserve_usd": 714177.2037,
+          "volume24_usd": 5260.6898499704,
+          "pool_created_at": "2026-12-10T14:59:36Z"
+        },
+        {
+          "address": "ExKuwuau3NHkmeWJ95LD9hiGqB55DJB2XHz4VEHvjUp",
+          "name": "USOV / SOL",
+          "dex": "PumpSwap",
+          "reserve_usd": 488461.031,
+          "volume24_usd": 98506.059356961,
+          "pool_created_at": "2026-12-10T04:41:31Z"
+        },
+        {
+          "address": "FJFXJN4TzqFeNvwDCBXkA4gDhaXVYiDvUiHhiJsAzL4s",
+          "name": "BNC / USDT",
+          "dex": "Orca",
+          "reserve_usd": 478419.1907,
+          "volume24_usd": 15.9849393897,
+          "pool_created_at": "2026-12-10T08:24:41Z"
+        },
+        {
+          "address": "4kUA5J5UPfDKa3pdpmUb5biTEGqd2LgX8Xb3jf7SQ3qt",
+          "name": "OKDT / USDT",
+          "dex": "Orca",
+          "reserve_usd": 196877.7333,
+          "volume24_usd": 6990.5624877005,
+          "pool_created_at": "2026-12-10T12:45:29Z"
+        },
+        {
+          "address": "EyfcZAotxhax2nFVXNKeuQDfY8NNyCcQ3tknjN9ktYfj",
+          "name": "USRD / USDT",
+          "dex": "Orca",
+          "reserve_usd": 159889.6207,
+          "volume24_usd": 6960.2285175163,
+          "pool_created_at": "2026-12-10T13:48:54Z"
+        }
+      ]
+    },
+    {
+      "label": "7d",
+      "age_window_hours": [
+        144,
+        192
+      ],
+      "pages_fetched": 50,
+      "page_cap_hit": false,
+      "sampling": {
+        "total_pages_est": 2886,
+        "probe_capped": false,
+        "pages_sampled": [
+          1,
+          58,
+          116,
+          174,
+          231,
+          289,
+          347,
+          405,
+          462,
+          520,
+          578,
+          635,
+          693,
+          751,
+          809,
+          866,
+          924,
+          982,
+          1039,
+          1097,
+          1155,
+          1213,
+          1270,
+          1328,
+          1386,
+          1444,
+          1501,
+          1559,
+          1617,
+          1674,
+          1732,
+          1790,
+          1848,
+          1905,
+          1963,
+          2021,
+          2078,
+          2136,
+          2194,
+          2252,
+          2309,
+          2367,
+          2425,
+          2482,
+          2540,
+          2598,
+          2656,
+          2713,
+          2771,
+          2829
+        ]
+      },
+      "overall": {
+        "pools": 1000,
+        "alive": 7,
+        "survival_pct": 0.7
+      },
+      "by_dex": {
+        "Pump.fun": {
+          "pools": 796,
+          "alive": 3,
+          "survival_pct": 0.4
+        },
+        "PumpSwap": {
+          "pools": 69,
+          "alive": 2,
+          "survival_pct": 2.9
+        },
+        "Meteora DAMM V2": {
+          "pools": 50,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Meteora DBC": {
+          "pools": 38,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "StonkFun": {
+          "pools": 17,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Raydium Launchlab": {
+          "pools": 8,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Raydium": {
+          "pools": 6,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Raydium (CLMM)": {
+          "pools": 4,
+          "alive": 2,
+          "survival_pct": 50.0
+        },
+        "Orca": {
+          "pools": 3,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "letsbonk.fun": {
+          "pools": 3,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Meteora DLMM Pro": {
+          "pools": 2,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Bags.fm": {
+          "pools": 2,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "FluxBeam": {
+          "pools": 1,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Moonshot": {
+          "pools": 1,
+          "alive": 0,
+          "survival_pct": 0.0
+        }
+      },
+      "sample_pools": [
+        {
+          "address": "Dq3SzCzJDgh4HgSK2YsEF8ATqvuLJjQ4pPVRbDqpNGqQ",
+          "name": "MONERO / USDC",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 747471927.116,
+          "volume24_usd": 261.9574022119,
+          "pool_created_at": "2026-12-05T04:21:20Z"
+        },
+        {
+          "address": "AiFDiSyCoWv55eBwDZ63EUYArnFDLtWz7GvXvG1frA3y",
+          "name": "ETN / USDC",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 10549182.6267,
+          "volume24_usd": 384396.524770971,
+          "pool_created_at": "2026-12-03T14:50:21Z"
+        },
+        {
+          "address": "BEVdT3CBTpiEdwt3vvgC4DmtfJoy8qmW1sLEu83ZkHRB",
+          "name": "Pois / USDC",
+          "dex": "Orca",
+          "reserve_usd": 935491.7076,
+          "volume24_usd": 0.0,
+          "pool_created_at": "2026-12-05T04:21:20Z"
+        },
+        {
+          "address": "22pRwCeVrnaNSUSxzCXFEbv16eqSqKUzScTRi7rCBeaN",
+          "name": "SUl / USDC",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 91076.3106,
+          "volume24_usd": 0.0,
+          "pool_created_at": "2026-12-04T10:32:05Z"
+        },
+        {
+          "address": "3xbaQoSKroGZKwUPN5GaApmmVXVBDPacxYwKqcnn1Lqd",
+          "name": "Buffett / SOL",
+          "dex": "PumpSwap",
+          "reserve_usd": 42397.1989,
+          "volume24_usd": 0.0,
+          "pool_created_at": "2026-12-05T07:24:02Z"
+        }
+      ]
+    },
+    {
+      "label": "14d",
+      "age_window_hours": [
+        312,
+        360
+      ],
+      "pages_fetched": 50,
+      "page_cap_hit": false,
+      "sampling": {
+        "total_pages_est": 92,
+        "probe_capped": false,
+        "pages_sampled": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          59,
+          61,
+          63,
+          65,
+          67,
+          69,
+          70,
+          72,
+          74,
+          76,
+          78,
+          80,
+          81,
+          83,
+          85,
+          87,
+          89,
+          91
+        ]
+      },
+      "overall": {
+        "pools": 999,
+        "alive": 83,
+        "survival_pct": 8.3
+      },
+      "by_dex": {
+        "Pump.fun": {
+          "pools": 624,
+          "alive": 38,
+          "survival_pct": 6.1
+        },
+        "PumpSwap": {
+          "pools": 224,
+          "alive": 22,
+          "survival_pct": 9.8
+        },
+        "Meteora DAMM V2": {
+          "pools": 55,
+          "alive": 4,
+          "survival_pct": 7.3
+        },
+        "Raydium": {
+          "pools": 26,
+          "alive": 5,
+          "survival_pct": 19.2
+        },
+        "Orca": {
+          "pools": 15,
+          "alive": 1,
+          "survival_pct": 6.7
+        },
+        "Raydium Launchlab": {
+          "pools": 14,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Meteora": {
+          "pools": 14,
+          "alive": 5,
+          "survival_pct": 35.7
+        },
+        "Raydium (CLMM)": {
+          "pools": 12,
+          "alive": 6,
+          "survival_pct": 50.0
+        },
+        "Meteora DBC": {
+          "pools": 7,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Meteora DLMM Pro": {
+          "pools": 3,
+          "alive": 1,
+          "survival_pct": 33.3
+        },
+        "Hadron": {
+          "pools": 1,
+          "alive": 1,
+          "survival_pct": 100.0
+        },
+        "Moonshot": {
+          "pools": 1,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "StonkFun": {
+          "pools": 1,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Manifest": {
+          "pools": 1,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "letsbonk.fun": {
+          "pools": 1,
+          "alive": 0,
+          "survival_pct": 0.0
+        }
+      },
+      "sample_pools": [
+        {
+          "address": "FrLRkm6Z7k38DPqEJSRbNDahj9Ffotkj9aJP5a6WE4i8",
+          "name": "CC / USDC",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 74395027.2757,
+          "volume24_usd": 121236.500061976,
+          "pool_created_at": "2026-11-28T06:41:38Z"
+        },
+        {
+          "address": "JAJu3KbVt3yp3GeNQNgbv5nZ6jLY2AAbbyS9sXuMuyKA",
+          "name": "NIGHT / USDC",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 49204020.6999,
+          "volume24_usd": 921.54657142,
+          "pool_created_at": "2026-11-28T04:46:58Z"
+        },
+        {
+          "address": "E4G2pyM7fGbgiTbPmmMpe4q4RkWy9skDX7Mr6SW8bn9P",
+          "name": "PEARL / USDC",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 37541303.6982,
+          "volume24_usd": 899.2206421039,
+          "pool_created_at": "2026-11-27T05:19:00Z"
+        },
+        {
+          "address": "89X8BCoSfRbfxzjJsw7iZAxLBBuNao8xqaaoQpUkzFoH",
+          "name": "DCTY / SOL",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 15150613.9438,
+          "volume24_usd": 1.8778408263,
+          "pool_created_at": "2026-11-26T17:28:56Z"
+        },
+        {
+          "address": "7Qj6gze5jjEWV7XH3sUBKxeXcveRGmjKL6PJdgMtEGY4",
+          "name": "MONERO / USDC",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 4695236.438,
+          "volume24_usd": 384700.027277331,
+          "pool_created_at": "2026-11-28T04:44:59Z"
+        }
+      ]
+    },
+    {
+      "label": "30d",
+      "age_window_hours": [
+        672,
+        768
+      ],
+      "pages_fetched": 50,
+      "page_cap_hit": false,
+      "sampling": {
+        "total_pages_est": 97,
+        "probe_capped": false,
+        "pages_sampled": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          53,
+          55,
+          57,
+          59,
+          61,
+          63,
+          65,
+          66,
+          68,
+          70,
+          72,
+          74,
+          76,
+          78,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          92,
+          94,
+          96
+        ]
+      },
+      "overall": {
+        "pools": 1000,
+        "alive": 106,
+        "survival_pct": 10.6
+      },
+      "by_dex": {
+        "Pump.fun": {
+          "pools": 474,
+          "alive": 36,
+          "survival_pct": 7.6
+        },
+        "PumpSwap": {
+          "pools": 311,
+          "alive": 31,
+          "survival_pct": 10.0
+        },
+        "Meteora DAMM V2": {
+          "pools": 52,
+          "alive": 4,
+          "survival_pct": 7.7
+        },
+        "Raydium": {
+          "pools": 49,
+          "alive": 4,
+          "survival_pct": 8.2
+        },
+        "Raydium (CLMM)": {
+          "pools": 29,
+          "alive": 15,
+          "survival_pct": 51.7
+        },
+        "Orca": {
+          "pools": 23,
+          "alive": 5,
+          "survival_pct": 21.7
+        },
+        "Meteora": {
+          "pools": 17,
+          "alive": 7,
+          "survival_pct": 41.2
+        },
+        "Raydium Launchlab": {
+          "pools": 13,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Manifest": {
+          "pools": 10,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Meteora DBC": {
+          "pools": 7,
+          "alive": 1,
+          "survival_pct": 14.3
+        },
+        "StonkFun": {
+          "pools": 5,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Bags.fm": {
+          "pools": 3,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Moonshot": {
+          "pools": 2,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "ZeroFi": {
+          "pools": 2,
+          "alive": 2,
+          "survival_pct": 100.0
+        },
+        "MetaDAO": {
+          "pools": 2,
+          "alive": 0,
+          "survival_pct": 0.0
+        },
+        "Hadron": {
+          "pools": 1,
+          "alive": 1,
+          "survival_pct": 100.0
+        }
+      },
+      "sample_pools": [
+        {
+          "address": "DbWbreoNbWvpfCVH8TUfioqeTCfYGAj6v77ruyT2vjyF",
+          "name": "SPCX / USDC",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 2960465329.6626,
+          "volume24_usd": 76.5750672018,
+          "pool_created_at": "2026-11-12T02:20:01Z"
+        },
+        {
+          "address": "H4hCHiTdEvW3bBVmYBVTM1sJwywDbzQrtxHEVeFWXBQM",
+          "name": "LTC / USDC",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 1081527759.2502,
+          "volume24_usd": 94335.2642404586,
+          "pool_created_at": "2026-11-10T15:02:43Z"
+        },
+        {
+          "address": "Ba8Sw3tHWKPKo2Hp4pC2RRRtKwNo7ARibN89k5TbKbJ2",
+          "name": "HBAR / USDC",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 668327379.9385,
+          "volume24_usd": 76.5873677043,
+          "pool_created_at": "2026-11-11T15:45:45Z"
+        },
+        {
+          "address": "7jhUNNARQz8fL7UXqJBg7XPvKU9cKECJVYjgX6AewwBn",
+          "name": "TIA / USDC",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 421529790.7916,
+          "volume24_usd": 162767.162238666,
+          "pool_created_at": "2026-11-09T13:05:14Z"
+        },
+        {
+          "address": "FCEoQ3SMetpHMwcCu6zKhrnnzmiuH5LNgHwV8rbmbs2K",
+          "name": "TUSD / USDC",
+          "dex": "Raydium (CLMM)",
+          "reserve_usd": 283721596.1485,
+          "volume24_usd": 1004.8810182414,
+          "pool_created_at": "2026-11-12T22:23:34Z"
+        }
+      ]
+    }
+  ],
+  "attribution": "Data by CoinGecko API"
+}
